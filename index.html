@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>قانون مور وطاقة الخوادم | المشروع البحثي</title>
+  <title>التسلسل الهيكلي لتقنيات الذكاء الاصطناعي | المشروع البحثي</title>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -21,7 +21,7 @@
     
     /* Header & Navigation */
     header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 1.6rem 1rem; text-align: center; }
-    header h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    header h1 { font-size: 1.65rem; margin-bottom: 0.4rem; }
     header p { font-size: 0.95rem; opacity: 0.92; }
     
     nav { background: #0f172a; padding: 0.7rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
@@ -50,31 +50,36 @@
     .member-card span { display: block; font-size: 0.85rem; color: var(--secondary); font-weight: bold; margin-bottom: 0.4rem; }
     .member-card p { font-size: 0.88rem; color: var(--muted); }
 
-    /* Simulator */
-    .sim-box { background: #eff6ff; padding: 1.2rem; border-radius: 10px; margin-top: 1rem; text-align: center; border: 1px solid #bfdbfe; }
-    input[type="range"] { width: 100%; max-width: 400px; margin: 0.8rem 0; accent-color: var(--primary); }
-    .sim-result { font-weight: bold; color: var(--primary); font-size: 1.05rem; }
+    /* Nested Hierarchy Boxes (Page 1) */
+    .hier-ai { background: #eff6ff; border: 2px solid #1e3a8a; border-radius: 14px; padding: 1.1rem; margin-top: 0.8rem; }
+    .hier-ml { background: #dbeafe; border: 2px solid #2563eb; border-radius: 12px; padding: 1rem; margin-top: 0.8rem; }
+    .hier-dl { background: #bfdbfe; border: 2px solid #1d4ed8; border-radius: 10px; padding: 0.9rem; margin-top: 0.8rem; }
+    .hier-gen { background: #ffffff; border: 2px dashed #059669; border-radius: 8px; padding: 0.9rem; margin-top: 0.8rem; }
+    .hier-title { font-weight: bold; color: var(--primary); display: block; margin-bottom: 0.3rem; font-size: 1.05rem; }
 
-    /* Timeline (Page 2) */
-    .timeline { border-right: 4px solid var(--secondary); padding-right: 1.5rem; margin: 1rem 0; }
-    .step { background: var(--card); padding: 1.3rem; border-radius: 10px; margin-bottom: 1.2rem; box-shadow: 0 3px 10px rgba(0,0,0,0.05); position: relative; }
-    .step::before { content: ""; position: absolute; right: -1.85rem; top: 1.4rem; width: 14px; height: 14px; background: var(--primary); border-radius: 50%; border: 3px solid #fff; }
-    .step h2 { color: var(--primary); font-size: 1.2rem; margin-bottom: 0.5rem; }
-    .step .era { font-size: 0.85rem; color: var(--secondary); font-weight: bold; display: block; margin-bottom: 0.4rem; }
-
-    /* Lists & Highlights (Page 3) */
-    ul { padding-right: 1.3rem; margin-top: 0.5rem; }
-    li { margin-bottom: 0.6rem; }
-    .highlight-box { background: #fef2f2; border: 1px solid #fecaca; padding: 1rem; border-radius: 8px; margin-top: 1rem; color: #991b1b; }
-
-    /* Table (Page 4) */
+    /* Table */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: right; }
     th, td { padding: 0.85rem 1rem; border-bottom: 1px solid #e2e8f0; }
     th { background: var(--primary); color: #fff; }
     tr:nth-child(even) { background: #f1f5f9; }
-    .metric { background: #eff6ff; padding: 1.2rem; border-radius: 10px; border-right: 4px solid var(--secondary); }
-    .metric h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 0.4rem; }
+
+    /* Interactive Spam Demo (Page 2) */
+    .sim-box { background: #eff6ff; padding: 1.2rem; border-radius: 10px; margin-top: 1rem; border: 1px solid #bfdbfe; }
+    .sim-input { width: 100%; padding: 0.7rem; border: 1px solid #93c5fd; border-radius: 8px; margin: 0.6rem 0; font-size: 0.95rem; }
+    .sim-btn { background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.2rem; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    .sim-result { margin-top: 0.8rem; font-weight: bold; padding: 0.6rem; border-radius: 6px; }
+
+    /* Neural Network Visual (Page 3) */
+    .nn-flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 0.8rem; background: #f1f5f9; padding: 1.2rem; border-radius: 10px; margin: 1rem 0; text-align: center; }
+    .nn-layer { background: #fff; border: 2px solid var(--secondary); border-radius: 10px; padding: 0.9rem; flex: 1; min-width: 180px; }
+    .nn-layer h3 { color: var(--primary); font-size: 1rem; margin-bottom: 0.3rem; }
+    .nn-arrow { font-size: 1.5rem; color: var(--primary); font-weight: bold; }
+
+    /* Lists & Highlights */
+    ul { padding-right: 1.3rem; margin-top: 0.5rem; }
+    li { margin-bottom: 0.6rem; }
+    .highlight-box { background: #fef2f2; border: 1px solid #fecaca; padding: 1rem; border-radius: 8px; margin-top: 1rem; color: #991b1b; }
 
     /* Solutions & Summary (Page 5) */
     .sol-item { background: #f0fdf4; padding: 1rem; border-radius: 10px; border: 1px solid #bbf7d0; }
@@ -94,16 +99,16 @@
 <body>
 
 <header>
-  <h1>قانون مور وطاقة الخوادم</h1>
-  <p>مشروع بحثي في مادة البرمجة والذكاء الاصطناعي | الدرس المرتبط: تطور تكنولوجيا المعلومات</p>
+  <h1>التسلسل الهيكلي لتقنيات الذكاء الاصطناعي (AI, ML, DL, GenAI)</h1>
+  <p>مشروع بحثي في مادة البرمجة والذكاء الاصطناعي | الدرس المرتبط: كيف يعمل الذكاء الاصطناعي</p>
 </header>
 
 <nav id="mainNav">
-  <button class="active" onclick="showPage(1)">1. الرئيسية وقانون مور</button>
-  <button onclick="showPage(2)">2. تطور الحاسب</button>
-  <button onclick="showPage(3)">3. الحرارة وتيارات التسرب</button>
-  <button onclick="showPage(4)">4. مقارنة الخوادم</button>
-  <button onclick="showPage(5)">5. كفاءة الطاقة وتكنولوجيا المعلومات</button>
+  <button class="active" onclick="showPage(1)">1. التسلسل الهيكلي (AI-GenAI)</button>
+  <button onclick="showPage(2)">2. البرمجة التقليدية وتدريب النماذج</button>
+  <button onclick="showPage(3)">3. الشبكات العصبية</button>
+  <button onclick="showPage(4)">4. التوليدي وظاهرة الهلوسة</button>
+  <button onclick="showPage(5)">5. كيف يعمل الذكاء الاصطناعي</button>
 </nav>
 
 <div class="container">
@@ -113,19 +118,27 @@
     <span class="badge">إعداد الطالب: أبانوب هاني ناثان (قائد الفريق ومنسق الموقع)</span>
 
     <div class="card">
-      <h2>مقدمة المشروع: ما هو قانون مور (Moore's Law)؟</h2>
-      <p>في عام 1965، توقع غوردون مور (أحد مؤسسي شركة إنتل) أن عدد الترانزستورات التي يمكن وضعها على شريحة معالج واحد سيتضاعف تقريباً كل عامين، مع انخفاض التكلفة النسبية وزيادة السرعة الحسابية. استمر هذا القانون لعقود كمحرك رئيسي لثورة تكنولوجيا المعلومات، مما سمح بتصغير حجم المعالجات من الميكرومتر إلى النانومتر.</p>
-    </div>
-
-    <div class="card">
-      <h2>أثر تصغير المعالجات على استهلاك الطاقة في الخوادم</h2>
-      <p>في البدايات، ساعد تصغير الترانزستورات على تقليل الجهد الكهربائي اللازم لتشغيلها (وفق مقياس دينارد - Dennard Scaling)، فزادت السرعة دون ارتفاع كبير في الحرارة. لكن مع الوصول إلى مقاييس ذرية دقيقة جداً (أقل من 10 نانومتر)، لم يعد بالإمكان خفض الجهد بنفس النسبة، مما أدى إلى تركز طاقة حرارية هائلة في مساحة صغيرة داخل خوادم مراكز البيانات.</p>
+      <h2>التسلسل الهيكلي: كيف تتدرج مفاهيم الذكاء الاصطناعي؟</h2>
+      <p>كثيراً ما يُخلط بين مصطلحات الذكاء الاصطناعي وتعلم الآلة والتعلم العميق والذكاء الاصطناعي التوليدي، لكنها في الواقع تمثل دوائر متداخلة يتفرع كل منها من الآخر:</p>
       
-      <div class="sim-box">
-        <h3>محاكي تفاعلي لتضاعف الترانزستورات عبر السنين</h3>
-        <label for="yearRange">اختر السنة: <span id="yearVal">2010</span></label><br>
-        <input type="range" id="yearRange" min="1970" max="2026" step="2" value="2010">
-        <div class="sim-result" id="transistorOutput"></div>
+      <div class="hier-ai">
+        <span class="hier-title">1. الذكاء الاصطناعي (Artificial Intelligence - AI)</span>
+        <p>المظلة الكبرى التي تشمل أي تقنية تُمكّن الآلات والحواسب من محاكاة الذكاء البشري مثل التفكير، التخطيط، الفهم، واتخاذ القرارات.</p>
+        
+        <div class="hier-ml">
+          <span class="hier-title">2. تعلم الآلة (Machine Learning - ML)</span>
+          <p>فرع من AI يعتمد على خوارزميات تتعلم الأنماط من البيانات التاريخية وتتحسن تلقائياً بالتجربة دون برمجة قواعد صريحة لكل حالة.</p>
+          
+          <div class="hier-dl">
+            <span class="hier-title">3. التعلم العميق (Deep Learning - DL)</span>
+            <p>فرع متقدم من ML يستخدم شبكات عصبية اصطناعية متعددة الطبقات لمعالجة البيانات المعقدة مثل الصور، الصوت، واللغات الطبيعية.</p>
+            
+            <div class="hier-gen">
+              <span class="hier-title" style="color:#065f46;">4. الذكاء الاصطناعي التوليدي (Generative AI - GenAI)</span>
+              <p>أحدث فروع DL؛ يركز على إنتاج محتوى جديد تماماً (نصوص، صور، أكواد برمجية، صوت) بناءً على ما تعلمه من بيانات ضخمة.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -135,30 +148,30 @@
         <div class="member-card">
           <h3>١. أبانوب هاني ناثان</h3>
           <span>الصفحة 1 + تجميع الموقع</span>
-          <p>تحليل قانون مور، أثر تصغير المعالجات على الطاقة، وتطوير وربط صفحات الموقع.</p>
+          <p>شرح التسلسل الهيكلي والفروق بين (AI, ML, DL, GenAI) وتطوير الموقع وربطه.</p>
         </div>
         <div class="member-card">
           <h3>٢. مينا هاني سمير</h3>
-          <span>الصفحة 2: تطور الحاسب</span>
-          <p>دراسة مراحل تطور الحاسبات عبر الأجيال وعلاقة كثافة الترانزستورات بالطاقة.</p>
+          <span>الصفحة 2: البرمجة وتدريب النماذج</span>
+          <p>مقارنة البرمجة التقليدية بتدريب النماذج مع تطبيق عملي لتصنيف الرسائل المزعجة.</p>
         </div>
         <div class="member-card">
           <h3>٣. جورج حنا عطا</h3>
-          <span>الصفحة 3: الحرارة والتسرب</span>
-          <p>تحليل التحديات الفيزيائية للحرارة وتيارات التسرب داخل المعالجات الدقيقة.</p>
+          <span>الصفحة 3: الشبكات العصبية</span>
+          <p>تحليل بنية الشبكات العصبية الاصطناعية وكيفية تعلمها من البيانات.</p>
         </div>
         <div class="member-card">
           <h3>٤. توماس ناصر جرجس</h3>
-          <span>الصفحة 4: مقارنة الخوادم</span>
-          <p>مقارنة تفصيلية بين خوادم 2010 والخوادم الحديثة في الأداء واستهلاك الطاقة.</p>
+          <span>الصفحة 4: التوليدي والهلوسة</span>
+          <p>دراسة الذكاء الاصطناعي التوليدي وأسباب ظاهرة الهلوسة وطرق تقليلها.</p>
         </div>
       </div>
-      <p style="margin-top:1rem; font-size:0.9rem; color:var(--primary); font-weight:bold;">* الصفحة 5: عمل جماعي مشترك للطلاب الأربعة حول كفاءة الطاقة والربط بدرس تطور تكنولوجيا المعلومات.</p>
+      <p style="margin-top:1rem; font-size:0.9rem; color:var(--primary); font-weight:bold;">* الصفحة 5: عمل جماعي مشترك للطلاب الأربعة لربط المشروع بدرس «كيف يعمل الذكاء الاصطناعي».</p>
     </div>
 
     <div class="page-footer-nav">
       <button class="btn-nav" disabled>السابق</button>
-      <button class="btn-nav" onclick="showPage(2)">التالي: مراحل تطور الحاسب ←</button>
+      <button class="btn-nav" onclick="showPage(2)">التالي: البرمجة التقليدية وتدريب النماذج ←</button>
     </div>
   </section>
 
@@ -167,44 +180,57 @@
     <span class="badge">إعداد الطالب: مينا هاني سمير</span>
 
     <div class="card blue">
-      <h2>السؤال الفرعي: كيف تطورت مراحل الحاسب وما علاقة كثافة الترانزستورات بالطاقة؟</h2>
-      <p>مر الحاسب الآلي بخمسة أجيال رئيسية، شهد كل جيل منها قفزة في تصغير المكونات الإلكترونية وزيادة سرعة المعالجة وتحسين كفاءة استهلاك الطاقة.</p>
-    </div>
-
-    <div class="timeline">
-      <div class="step">
-        <span class="era">الجيل الأول (1940 - 1956)</span>
-        <h2>الصمامات المفرغة (Vacuum Tubes)</h2>
-        <p>اعتمدت الحاسبات الأولى مثل ENIAC على آلاف الصمامات الزجاجية الضخمة. كانت تستهلك طاقة كهربائية هائلة تعادل استهلاك حي سكني كامل، وتولد حرارة مرتفعة تتسبب في احتراق الصمامات باستمرار.</p>
-      </div>
-
-      <div class="step">
-        <span class="era">الجيل الثاني (1956 - 1963)</span>
-        <h2>الترانزستورات المنفصلة (Transistors)</h2>
-        <p>حل الترانزستور المصنوع من أشباه الموصلات محل الصمامات المفرغة، مما أدى إلى تقليص حجم الحاسبات وزيادة سرعتها وتقليل استهلاك الكهرباء والحرارة بشكل ملحوظ.</p>
-      </div>
-
-      <div class="step">
-        <span class="era">الجيل الثالث (1964 - 1971)</span>
-        <h2>الدوائر المتكاملة (Integrated Circuits)</h2>
-        <p>تم دمج مئات الترانزستورات على شريحة سيليكون صغيرة واحدة، وهي اللحظة التي صاغ فيها غوردون مور قانونه الشهير، مما مهد لبناء حواسب أصغر وأكثر كفاءة في استهلاك الطاقة.</p>
-      </div>
-
-      <div class="step">
-        <span class="era">الجيل الرابع والخامس (1971 - حتى الآن)</span>
-        <h2>المعالجات الدقيقة والحوسبة السحابية والذكاء الاصطناعي</h2>
-        <p>تطورت دقة التصنيع من 10 ميكرومتر في السبعينيات إلى 3 و2 نانومتر حالياً، لتضم الشريحة الواحدة عشرات المليارات من الترانزستورات، مما جعل الخوادم قادرة على تشغيل نماذج الذكاء الاصطناعي الضخمة.</p>
+      <h2>مقارنة البرمجة التقليدية بتدريب النماذج (مثال: تصنيف الرسائل المزعجة Spam)</h2>
+      <p>لفهم الفرق الجوهري بين البرمجة المعتادة وتعلم الآلة، ننظر إلى طريقة تعامل كل منهما مع المدخلات والنتائج:</p>
+      
+      <div class="table-wrap" style="margin-top:1rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th>البرمجة التقليدية (Traditional Programming)</th>
+              <th>تدريب النماذج (Machine Learning)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>المدخلات</strong></td>
+              <td>البيانات + <strong>القواعد البرمجية (Rules)</strong> التي يكتبها المبرمج يدوياً.</td>
+              <td>البيانات + <strong>النتائج الصحيحة (Labels)</strong> لأمثلة سابقة.</td>
+            </tr>
+            <tr>
+              <td><strong>المخرجات</strong></td>
+              <td>النتائج النهائية بناءً على الشروط الثابتة.</td>
+              <td><strong>النموذج الذكي (Model)</strong> الذي يستنتج القواعد بنفسه.</td>
+            </tr>
+            <tr>
+              <td><strong>مثال تصنيف الرسائل (Spam)</strong></td>
+              <td>يكتب المبرمج شروطاً ثابتة: إذا احتوت الرسالة على كلمة «اربح مجاناً» صنّفها كمزعجة. (يسهل التحايل عليها بتغيير الحروف).</td>
+              <td>يُغذّى النموذج بآلاف الرسائل المصنفة (مزعجة / عادية)، فيكتشف الأنماط والسياق تلقائياً ويتطور مع كل رسالة جديدة.</td>
+            </tr>
+            <tr>
+              <td><strong>المرونة والتحديث</strong></td>
+              <td>تتطلب تعديل الكود يدوياً عند ظهور أنماط جديدة.</td>
+              <td>تتكيف تلقائياً بإعادة التدريب على بيانات أحدث.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
     <div class="card blue">
-      <h2>الربط بدرس «تطور تكنولوجيا المعلومات» وكفاءة الطاقة</h2>
-      <p>يُظهر تطور الحاسب أن كل نقلة نوعية في تكنولوجيا المعلومات اعتمدت على تصغير المكونات الإلكترونية لزيادة السرعة وتقليل استهلاك الطاقة لكل عملية حسابية، إلا أن التوسع الهائل في عدد الخوادم عالمياً جعل ترشيد الطاقة تحدياً رئيسياً في العصر الحديث.</p>
+      <h2>محاكي تفاعلي: كيف يصنّف النموذج الرسائل المزعجة (Spam Filter)؟</h2>
+      <p>اكتب نص رسالة قصيرة أو جرّب أمثلة مثل: <em>«مبروك ربحت جائزة نقدية اضغط الرابط»</em> أو <em>«موعد اجتماع الفريق غداً الساعة العاشرة»</em>:</p>
+      <div class="sim-box">
+        <input type="text" id="spamInput" class="sim-input" placeholder="اكتب نص الرسالة هنا لتجربة التصنيف..." value="مبروك لقد ربحت جائزة مجانية اضغط هنا فوراً">
+        <button class="sim-btn" onclick="checkSpam()">تحليل وتصنيف الرسالة</button>
+        <div id="spamResult" class="sim-result"></div>
+      </div>
     </div>
 
     <div class="page-footer-nav">
-      <button class="btn-nav" onclick="showPage(1)">→ السابق: الرئيسية</button>
-      <button class="btn-nav" onclick="showPage(3)">التالي: الحرارة وتيارات التسرب ←</button>
+      <button class="btn-nav" onclick="showPage(1)">→ السابق: التسلسل الهيكلي</button>
+      <button class="btn-nav" onclick="showPage(3)">التالي: الشبكات العصبية ←</button>
     </div>
   </section>
 
@@ -212,32 +238,41 @@
   <section id="page3" class="page">
     <span class="badge">إعداد الطالب: جورج حنا عطا</span>
 
-    <div class="card red">
-      <h2>1. ما هي تيارات التسرب (Leakage Currents)؟</h2>
-      <p>يعمل الترانزستور كمفتاح إلكتروني يسمح بمرور التيار أو يمنعه. عندما تم تصغير حجم الترانزستورات إلى بضعة نانومترات، أصبحت الطبقة العازلة داخل الترانزستور رقيقة للغاية (بسمك بضع ذرات فقط).</p>
-      <p>بسبب ظاهرة فيزيائية تُعرف بـ <strong>النفق الكمي (Quantum Tunneling)</strong>، تتسرب الإلكترونات عبر العازل حتى عندما يكون الترانزستور في حالة إغلاق (OFF)، وهو ما يُسمى بتيار التسرب.</p>
-      <div class="highlight-box">
-        <strong>النتيجة المباشرة:</strong> تستهلك المعالجات الحديثة جزءاً كبيراً من الطاقة الكهربائية وتتحول إلى حرارة مهدرة حتى في أوقات الخمول دون تنفيذ عمليات حسابية فعلية!
+    <div class="card blue">
+      <h2>1. ما هي الشبكات العصبية الاصطناعية (Neural Networks)؟</h2>
+      <p>الشبكات العصبية هي نماذج حاسوبية مستوحاة من طريقة عمل الخلايا العصبية في الدماغ البشري، وتُعد الأساس الذي يقوم عليه <strong>التعلم العميق (Deep Learning)</strong>.</p>
+      <p>تتكون الشبكة من وحدات حسابية صغيرة تُسمى <strong>العقد أو العصبونات (Neurons)</strong> مرتبطة ببعضها عبر أوزان رقمية (Weights) تحدد أهمية كل معلومة.</p>
+
+      <div class="nn-flow">
+        <div class="nn-layer">
+          <h3>طبقة الإدخال (Input Layer)</h3>
+          <p>تستقبل البيانات الخام مثل بكسلات الصورة أو كلمات النص.</p>
+        </div>
+        <div class="nn-arrow">←</div>
+        <div class="nn-layer">
+          <h3>الطبقات المخفية (Hidden Layers)</h3>
+          <p>تحلل الأنماط وتستخرج الخصائص الدقيقة عبر عمليات حسابية متتالية.</p>
+        </div>
+        <div class="nn-arrow">←</div>
+        <div class="nn-layer">
+          <h3>طبقة الإخراج (Output Layer)</h3>
+          <p>تعطي النتيجة النهائية أو التوقع مثل التعرف على الوجه أو تصنيف النص.</p>
+        </div>
       </div>
     </div>
 
-    <div class="card red">
-      <h2>2. تحدي الكثافة الحرارية في الخوادم</h2>
+    <div class="card blue">
+      <h2>2. كيف تتعلم الشبكة العصبية؟</h2>
       <ul>
-        <li><strong>تركز الطاقة (Power Density):</strong> حشر مليارات الترانزستورات في سنتيمتر مربع واحد يرفع درجة حرارة الشريحة بسرعة فائقة.</li>
-        <li><strong>الحلقة المفرغة للحرارة:</strong> كلما ارتفعت درجة حرارة المعالج، زادت حركة الإلكترونات وازداد تيار التسرب، مما يرفع الحرارة أكثر فأكثر (Thermal Runaway).</li>
-        <li><strong>تكلفة التبريد المضاعفة:</strong> في مراكز البيانات، مقابل كل 1 واط يُستهلك لتشغيل الخوادم، يُستهلك جزء إضافي كبير لتشغيل أجهزة التكييف والتبريد لمنع تلف المعالجات.</li>
+        <li><strong>التمرير الأمامي (Forward Propagation):</strong> تمر البيانات من طبقة الإدخال عبر الطبقات المخفية لإنتاج توقع مبدئي.</li>
+        <li><strong>حساب نسبة الخطأ (Loss Function):</strong> يقارن النظام توقعه بالإجابة الصحيحة لحساب مقدار الخطأ.</li>
+        <li><strong>الانتشار العكسي (Backpropagation):</strong> يقوم النموذج بتعديل «الأوزان» بين العصبونات لتقليل الخطأ في المحاولة التالية، وتتكرر هذه العملية ملايين المرات حتى يصل النموذج إلى دقة عالية.</li>
       </ul>
     </div>
 
-    <div class="card blue">
-      <h2>3. الابتكارات الهندسية لتقليل التسرب وتحسين كفاءة الطاقة</h2>
-      <p>ضمن تطور تكنولوجيا المعلومات، ابتكر المهندسون هياكل ثلاثية الأبعاد للترانزستورات مثل <strong>FinFET</strong> و<strong>GAAFET</strong> للتحكم الأفضل في تدفق الإلكترونات ومنع تسربها، إلى جانب التحول نحو التبريد السائل المباشر (Liquid Cooling) في الخوادم عالية الكثافة.</p>
-    </div>
-
     <div class="page-footer-nav">
-      <button class="btn-nav" onclick="showPage(2)">→ السابق: تطور الحاسب</button>
-      <button class="btn-nav" onclick="showPage(4)">التالي: مقارنة الخوادم ←</button>
+      <button class="btn-nav" onclick="showPage(2)">→ السابق: البرمجة وتدريب النماذج</button>
+      <button class="btn-nav" onclick="showPage(4)">التالي: التوليدي وظاهرة الهلوسة ←</button>
     </div>
   </section>
 
@@ -246,69 +281,30 @@
     <span class="badge">إعداد الطالب: توماس ناصر جرجس</span>
 
     <div class="card">
-      <h2>مقارنة فنية بين خوادم 2010 والخوادم الحديثة</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>وجه المقارنة</th>
-              <th>خوادم عام 2010</th>
-              <th>الخوادم الحديثة</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>دقة تصنيع المعالج</strong></td>
-              <td>32 نانومتر إلى 45 نانومتر</td>
-              <td>3 نانومتر إلى 5 نانومتر</td>
-            </tr>
-            <tr>
-              <td><strong>عدد الأنوية (Cores)</strong></td>
-              <td>4 إلى 12 نواة لكل معالج</td>
-              <td>64 إلى 192 نواة لكل معالج</td>
-            </tr>
-            <tr>
-              <td><strong>استهلاك الطاقة الحرارية (TDP)</strong></td>
-              <td>حوالي 95 إلى 130 واط للمعالج</td>
-              <td>300 إلى 500+ واط (تصل إلى 1000 واط مع مسرعات الذكاء الاصطناعي)</td>
-            </tr>
-            <tr>
-              <td><strong>كفاءة الطاقة (الأداء لكل واط)</strong></td>
-              <td>منخفضة نسبياً؛ تستهلك طاقة عالية في وضع الخمول</td>
-              <td>أعلى بعشرات المرات بفضل الإدارة الذكية للطاقة وإغلاق الأنوية غير المستخدمة</td>
-            </tr>
-            <tr>
-              <td><strong>معامل فعالية استخدام الطاقة (PUE)</strong></td>
-              <td>حوالي 1.9 إلى 2.2 (هدر كبير في التبريد)</td>
-              <td>حوالي 1.1 إلى 1.2 في مراكز البيانات المتطورة</td>
-            </tr>
-            <tr>
-              <td><strong>نظام التبريد المستخدم</strong></td>
-              <td>تبريد هوائي تقليدي بمراوح عالية الاستهلاك</td>
-              <td>تبريد هوائي ذكي + تبريد سائل مباشر (Liquid Cooling)</td>
-            </tr>
-          </tbody>
-        </table>
+      <h2>1. كيف يعمل الذكاء الاصطناعي التوليدي (GenAI)؟</h2>
+      <p>تعتمد النماذج اللغوية الكبيرة (LLMs) في الذكاء الاصطناعي التوليدي على بنية شبكات عصبية متطورة تُسمى <strong>المحولات (Transformers)</strong>. بدلاً من البحث في قاعدة بيانات جاهزة، يقوم النموذج بالتنبؤ بأكثر كلمة (أو رمز Token) احتمالية لتأتي بعد الكلمات السابقة بناءً على الأنماط الإحصائية واللغوية التي تعلمها.</p>
+    </div>
+
+    <div class="card red">
+      <h2>2. ما هي ظاهرة الهلوسة (AI Hallucination)؟</h2>
+      <p><strong>الهلوسة</strong> هي قيام نموذج الذكاء الاصطناعي التوليدي بإنتاج معلومات غير صحيحة، أو اختلاق حقائق ومراجع وأحداث لا وجود لها في الواقع، مع صياغتها بأسلوب واثق ومقنع لغوياً.</p>
+      <div class="highlight-box">
+        <strong>لماذا تحدث الهلوسة؟</strong> لأن النموذج مُدرَّب على <em>توقع الكلمات الأكثر احتمالاً وتناسقاً لغوياً</em> لإكمال الجملة، وليس لديه إدراك حقيقي أو تحقق ذاتي من صحة المعلومة إذا كانت بيانات التدريب ناقصة أو غامضة.
       </div>
     </div>
 
-    <div class="card">
-      <h2>الاستنتاج الأساسي للمقارنة</h2>
-      <div class="grid">
-        <div class="metric">
-          <h3>ارتفاع الاستهلاك الإجمالي للخادم</h3>
-          <p>يستهلك الخادم الحديث طاقة كهربائية أعلى من خادم 2010 نتيجة مضاعفة عدد الأنوية وإضافة وحدات معالجة الذكاء الاصطناعي (GPUs).</p>
-        </div>
-        <div class="metric">
-          <h3>قفزة في كفاءة الطاقة لكل مهمة</h3>
-          <p>خادم حديث واحد يستطيع إنجاز عمل 10 إلى 15 خادماً من جيل 2010، مما يوفر مساحة ضخمة ويقلل الاستهلاك الكلي مقارنة بحجم البيانات المعالجة.</p>
-        </div>
-      </div>
+    <div class="card blue">
+      <h2>3. كيف نحد من ظاهرة الهلوسة؟</h2>
+      <ul>
+        <li><strong>الاسترجاع المعزز (RAG):</strong> ربط النموذج بمصادر موثوقة ومحدثة ليستند إليها قبل الإجابة.</li>
+        <li><strong>كتابة أوامر دقيقة (Prompt Engineering):</strong> تحديد السياق بوضوح وطلب عدم التخمين عند غياب المعلومة.</li>
+        <li><strong>المراجعة البشرية:</strong> التحقق الدائم من الحقائق والأرقام والمصادر التي ينتجها الذكاء الاصطناعي.</li>
+      </ul>
     </div>
 
     <div class="page-footer-nav">
-      <button class="btn-nav" onclick="showPage(3)">→ السابق: الحرارة وتيارات التسرب</button>
-      <button class="btn-nav" onclick="showPage(5)">التالي: كفاءة الطاقة وتكنولوجيا المعلومات ←</button>
+      <button class="btn-nav" onclick="showPage(3)">→ السابق: الشبكات العصبية</button>
+      <button class="btn-nav" onclick="showPage(5)">التالي: كيف يعمل الذكاء الاصطناعي ←</button>
     </div>
   </section>
 
@@ -317,28 +313,20 @@
     <span class="badge green">عمل جماعي مشترك: أبانوب هاني • مينا هاني • جورج حنا • توماس ناصر</span>
 
     <div class="card green">
-      <h2>كيف يرتبط بحثنا بدرس «تطور تكنولوجيا المعلومات»؟</h2>
-      <p>يُبيّن درس تطور تكنولوجيا المعلومات أن التقدم التقني لا يتوقف عند زيادة سرعة المعالجة وسعة التخزين فحسب، بل يمتد لإيجاد حلول ذكية للتحديات البيئية والاقتصادية الناتجة عن هذا التطور. ومع توسع الحوسبة السحابية والذكاء الاصطناعي، أصبحت <strong>الحوسبة الخضراء (Green Computing)</strong> المرحلة الأحدث في تطور تكنولوجيا المعلومات.</p>
-    </div>
-
-    <div class="card green">
-      <h2>حلول عملية لرفع كفاءة الطاقة في الخوادم الحديثة</h2>
+      <h2>الربط بالدرس المقرر: «كيف يعمل الذكاء الاصطناعي»</h2>
+      <p>يُلخص مشروعنا المبادئ الأساسية لعمل الذكاء الاصطناعي الحديث؛ فهو لا يعمل بالسحر ولا يمتلك وعياً بشرياً، بل يعتمد على ثلاث ركائز رئيسية متكاملة:</p>
       <div class="grid">
         <div class="sol-item">
-          <h3>1. المحاكاة الافتراضية (Virtualization)</h3>
-          <p>تشغيل عدة خوادم افتراضية على خادم فيزيائي واحد لتقليل عدد الأجهزة العاملة واستهلاك الكهرباء.</p>
+          <h3>1. البيانات الضخمة (Data)</h3>
+          <p>الوقود الأساسي الذي تتغذى عليه النماذج لاكتشاف الأنماط والعلاقات.</p>
         </div>
         <div class="sol-item">
-          <h3>2. إدارة الطاقة بالذكاء الاصطناعي</h3>
-          <p>استخدام خوارزميات ذكية لضبط سرعة التبريد وتوزيع الأحمال تلقائياً حسب ضغط العمل الفعلي.</p>
+          <h3>2. الخوارزميات والنماذج (Algorithms)</h3>
+          <p>من خوارزميات تعلم الآلة التقليدية إلى الشبكات العصبية العميقة والمحولات.</p>
         </div>
         <div class="sol-item">
-          <h3>3. الطاقة المتجددة</h3>
-          <p>اعتماد مراكز البيانات الكبرى على الطاقة الشمسية وطاقة الرياح لتقليل الانبعاثات الكربونية.</p>
-        </div>
-        <div class="sol-item">
-          <h3>4. معماريات معالجات موفرة</h3>
-          <p>التوسع في استخدام معالجات ذات استهلاك منخفض مثل معمارية ARM في الخوادم السحابية.</p>
+          <h3>3. القدرة الحاسوبية (Compute)</h3>
+          <p>المعالجات المتطورة التي تجري مليارات العمليات الحسابية لتدريب النماذج وتشغيلها.</p>
         </div>
       </div>
     </div>
@@ -346,15 +334,15 @@
     <div class="card green">
       <h2>خلاصة مساهمات أعضاء الفريق الأربعة</h2>
       <div class="team-summary">
-        <p><strong>أبانوب هاني ناثان:</strong> أوضح أن قانون مور قاد التطور الرقمي لعقود، لكنه وصل إلى حدود فيزيائية تتطلب ابتكارات جديدة في تصميم الشرائح والبرمجيات.</p>
-        <p><strong>مينا هاني سمير:</strong> استعرض رحلة تطور الحاسب من الصمامات المفرغة إلى المعالجات النانومترية، مؤكداً أن تقليل الحجم كان دائماً مفتاح التقدم.</p>
-        <p><strong>جورج حنا عطا:</strong> بيّن أن تيارات التسرب والحرارة تمثل التحدي الأكبر أمام تصغير الترانزستورات، مما يستلزم تقنيات عزل وتبريد متطورة.</p>
-        <p><strong>توماس ناصر جرجس:</strong> أثبت من خلال المقارنة أن الخوادم الحديثة تتفوق بوضوح في كفاءة الأداء لكل واط مقارنة بخوادم 2010 رغم ارتفاع قدرتها الإجمالية.</p>
+        <p><strong>أبانوب هاني ناثان:</strong> أوضح التسلسل الهرمي المتداخل بين الذكاء الاصطناعي العام (AI)، وتعلم الآلة (ML)، والتعلم العميق (DL)، وصولاً إلى الذكاء الاصطناعي التوليدي (GenAI).</p>
+        <p><strong>مينا هاني سمير:</strong> بيّن الفارق الجوهري بين كتابة القواعد الثابتة في البرمجة التقليدية وتدريب النماذج على استنتاج الأنماط كما في تصفية الرسائل المزعجة.</p>
+        <p><strong>جورج حنا عطا:</strong> شرح آلية عمل الشبكات العصبية عبر طبقات الإدخال والطبقات المخفية والإخراج وتعديل الأوزان لتقليل نسبة الخطأ.</p>
+        <p><strong>توماس ناصر جرجس:</strong> تناول آلية التوليد التنبؤي في GenAI وحذّر من ظاهرة الهلوسة وأهمية التحقق البشري من المخرجات.</p>
       </div>
     </div>
 
     <div class="page-footer-nav">
-      <button class="btn-nav" onclick="showPage(4)">→ السابق: مقارنة الخوادم</button>
+      <button class="btn-nav" onclick="showPage(4)">→ السابق: التوليدي وظاهرة الهلوسة</button>
       <button class="btn-nav" onclick="showPage(1)">العودة للرئيسية ↺</button>
     </div>
   </section>
@@ -367,12 +355,9 @@
 
 <script>
   function showPage(pageNum) {
-    // إخفاء جميع الصفحات
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    // إظهار الصفحة المطلوبة
     document.getElementById('page' + pageNum).classList.add('active');
     
-    // تحديث الأزرار النشطة في شريط التنقل
     const buttons = document.querySelectorAll('#mainNav button');
     buttons.forEach((btn, idx) => {
       if (idx + 1 === pageNum) {
@@ -382,24 +367,35 @@
       }
     });
 
-    // التمرير للأعلى بسلاسة عند التنقل
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // محاكي قانون مور
-  const slider = document.getElementById('yearRange');
-  const yearVal = document.getElementById('yearVal');
-  const output = document.getElementById('transistorOutput');
-
-  function updateSim() {
-    const year = parseInt(slider.value);
-    yearVal.textContent = year;
-    const steps = (year - 1970) / 2;
-    const count = Math.round(2300 * Math.pow(1.9, steps));
-    output.textContent = `التقدير التقريبي للترانزستورات في الشريحة: ${count.toLocaleString('en-US')} ترانزستور`;
+  function checkSpam() {
+    const text = document.getElementById('spamInput').value.trim();
+    const res = document.getElementById('spamResult');
+    if (!text) {
+      res.style.background = '#fef3c7';
+      res.style.color = '#92400e';
+      res.textContent = 'يرجى إدخال نص رسالة أولاً.';
+      return;
+    }
+    const spamKeywords = ['ربحت', 'اربح', 'جائزة', 'مجاناً', 'مجانية', 'اضغط هنا', 'عرض حصري', 'فلوس', 'مبروك'];
+    let score = 0;
+    spamKeywords.forEach(word => {
+      if (text.includes(word)) score += 30;
+    });
+    if (score > 95) score = 95;
+    if (score >= 30) {
+      res.style.background = '#fee2e2';
+      res.style.color = '#991b1b';
+      res.textContent = `النتيجة: رسالة مزعجة (Spam) — نسبة الاشتباه: ${score}%`;
+    } else {
+      res.style.background = '#d1fae5';
+      res.style.color = '#065f46';
+      res.textContent = 'النتيجة: رسالة عادية آمنة (Ham) — نسبة الاشتباه: 5%';
+    }
   }
-  slider.addEventListener('input', updateSim);
-  updateSim();
+  checkSpam();
 </script>
 
 </body>
