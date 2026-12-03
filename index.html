@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قانون مور وطاقة الخوادم | المشروع البحثي</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #2563eb;
+      --accent: #f59e0b;
+      --danger: #dc2626;
+      --success: #059669;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.75; }
+    
+    /* Header & Navigation */
+    header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 1.6rem 1rem; text-align: center; }
+    header h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+    header p { font-size: 0.95rem; opacity: 0.92; }
+    
+    nav { background: #0f172a; padding: 0.7rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    nav button { background: transparent; border: none; color: #e2e8f0; cursor: pointer; padding: 0.5rem 0.9rem; border-radius: 6px; font-size: 0.9rem; transition: 0.2s; }
+    nav button:hover, nav button.active { background: var(--secondary); color: #fff; font-weight: bold; }
+
+    /* Layout & Pages */
+    .container { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
+    .page { display: none; animation: fadeIn 0.3s ease-in-out; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .badge { display: inline-block; background: #dbeafe; color: var(--primary); padding: 0.35rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: bold; margin-bottom: 1rem; }
+    .badge.green { background: #d1fae5; color: #065f46; }
+
+    /* Cards & Components */
+    .card { background: var(--card); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-right: 5px solid var(--secondary); }
+    .card.red { border-right-color: var(--danger); }
+    .card.green { border-right-color: var(--success); }
+    .card.blue { border-right-color: var(--primary); }
+    .card h2 { color: var(--primary); margin-bottom: 0.8rem; font-size: 1.3rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .member-card { background: #f1f5f9; padding: 1rem; border-radius: 10px; border-top: 4px solid var(--primary); }
+    .member-card h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 0.3rem; }
+    .member-card span { display: block; font-size: 0.85rem; color: var(--secondary); font-weight: bold; margin-bottom: 0.4rem; }
+    .member-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Simulator */
+    .sim-box { background: #eff6ff; padding: 1.2rem; border-radius: 10px; margin-top: 1rem; text-align: center; border: 1px solid #bfdbfe; }
+    input[type="range"] { width: 100%; max-width: 400px; margin: 0.8rem 0; accent-color: var(--primary); }
+    .sim-result { font-weight: bold; color: var(--primary); font-size: 1.05rem; }
+
+    /* Timeline (Page 2) */
+    .timeline { border-right: 4px solid var(--secondary); padding-right: 1.5rem; margin: 1rem 0; }
+    .step { background: var(--card); padding: 1.3rem; border-radius: 10px; margin-bottom: 1.2rem; box-shadow: 0 3px 10px rgba(0,0,0,0.05); position: relative; }
+    .step::before { content: ""; position: absolute; right: -1.85rem; top: 1.4rem; width: 14px; height: 14px; background: var(--primary); border-radius: 50%; border: 3px solid #fff; }
+    .step h2 { color: var(--primary); font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .step .era { font-size: 0.85rem; color: var(--secondary); font-weight: bold; display: block; margin-bottom: 0.4rem; }
+
+    /* Lists & Highlights (Page 3) */
+    ul { padding-right: 1.3rem; margin-top: 0.5rem; }
+    li { margin-bottom: 0.6rem; }
+    .highlight-box { background: #fef2f2; border: 1px solid #fecaca; padding: 1rem; border-radius: 8px; margin-top: 1rem; color: #991b1b; }
+
+    /* Table (Page 4) */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: right; }
+    th, td { padding: 0.85rem 1rem; border-bottom: 1px solid #e2e8f0; }
+    th { background: var(--primary); color: #fff; }
+    tr:nth-child(even) { background: #f1f5f9; }
+    .metric { background: #eff6ff; padding: 1.2rem; border-radius: 10px; border-right: 4px solid var(--secondary); }
+    .metric h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 0.4rem; }
+
+    /* Solutions & Summary (Page 5) */
+    .sol-item { background: #f0fdf4; padding: 1rem; border-radius: 10px; border: 1px solid #bbf7d0; }
+    .sol-item h3 { color: #065f46; font-size: 1rem; margin-bottom: 0.4rem; }
+    .team-summary { background: #eff6ff; padding: 1.2rem; border-radius: 10px; margin-top: 1rem; }
+    .team-summary p { margin-bottom: 0.7rem; }
+
+    /* Page Nav Buttons */
+    .page-footer-nav { display: flex; justify-content: space-between; margin-top: 1.5rem; gap: 1rem; }
+    .btn-nav { background: var(--primary); color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: bold; }
+    .btn-nav:hover { background: var(--secondary); }
+    .btn-nav:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+    footer { background: #0f172a; color: #cbd5e1; text-align: center; padding: 1.3rem; margin-top: 2.5rem; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>قانون مور وطاقة الخوادم</h1>
+  <p>مشروع بحثي في مادة البرمجة والذكاء الاصطناعي | الدرس المرتبط: تطور تكنولوجيا المعلومات</p>
+</header>
+
+<nav id="mainNav">
+  <button class="active" onclick="showPage(1)">1. الرئيسية وقانون مور</button>
+  <button onclick="showPage(2)">2. تطور الحاسب</button>
+  <button onclick="showPage(3)">3. الحرارة وتيارات التسرب</button>
+  <button onclick="showPage(4)">4. مقارنة الخوادم</button>
+  <button onclick="showPage(5)">5. كفاءة الطاقة وتكنولوجيا المعلومات</button>
+</nav>
+
+<div class="container">
+
+  <!-- ==================== الصفحة 1 ==================== -->
+  <section id="page1" class="page active">
+    <span class="badge">إعداد الطالب: أبانوب هاني ناثان (قائد الفريق ومنسق الموقع)</span>
+
+    <div class="card">
+      <h2>مقدمة المشروع: ما هو قانون مور (Moore's Law)؟</h2>
+      <p>في عام 1965، توقع غوردون مور (أحد مؤسسي شركة إنتل) أن عدد الترانزستورات التي يمكن وضعها على شريحة معالج واحد سيتضاعف تقريباً كل عامين، مع انخفاض التكلفة النسبية وزيادة السرعة الحسابية. استمر هذا القانون لعقود كمحرك رئيسي لثورة تكنولوجيا المعلومات، مما سمح بتصغير حجم المعالجات من الميكرومتر إلى النانومتر.</p>
+    </div>
+
+    <div class="card">
+      <h2>أثر تصغير المعالجات على استهلاك الطاقة في الخوادم</h2>
+      <p>في البدايات، ساعد تصغير الترانزستورات على تقليل الجهد الكهربائي اللازم لتشغيلها (وفق مقياس دينارد - Dennard Scaling)، فزادت السرعة دون ارتفاع كبير في الحرارة. لكن مع الوصول إلى مقاييس ذرية دقيقة جداً (أقل من 10 نانومتر)، لم يعد بالإمكان خفض الجهد بنفس النسبة، مما أدى إلى تركز طاقة حرارية هائلة في مساحة صغيرة داخل خوادم مراكز البيانات.</p>
+      
+      <div class="sim-box">
+        <h3>محاكي تفاعلي لتضاعف الترانزستورات عبر السنين</h3>
+        <label for="yearRange">اختر السنة: <span id="yearVal">2010</span></label><br>
+        <input type="range" id="yearRange" min="1970" max="2026" step="2" value="2010">
+        <div class="sim-result" id="transistorOutput"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>فريق العمل وتوزيع الأدوار والصفحات الخمس</h2>
+      <div class="grid">
+        <div class="member-card">
+          <h3>١. أبانوب هاني ناثان</h3>
+          <span>الصفحة 1 + تجميع الموقع</span>
+          <p>تحليل قانون مور، أثر تصغير المعالجات على الطاقة، وتطوير وربط صفحات الموقع.</p>
+        </div>
+        <div class="member-card">
+          <h3>٢. مينا هاني سمير</h3>
+          <span>الصفحة 2: تطور الحاسب</span>
+          <p>دراسة مراحل تطور الحاسبات عبر الأجيال وعلاقة كثافة الترانزستورات بالطاقة.</p>
+        </div>
+        <div class="member-card">
+          <h3>٣. جورج حنا عطا</h3>
+          <span>الصفحة 3: الحرارة والتسرب</span>
+          <p>تحليل التحديات الفيزيائية للحرارة وتيارات التسرب داخل المعالجات الدقيقة.</p>
+        </div>
+        <div class="member-card">
+          <h3>٤. توماس ناصر جرجس</h3>
+          <span>الصفحة 4: مقارنة الخوادم</span>
+          <p>مقارنة تفصيلية بين خوادم 2010 والخوادم الحديثة في الأداء واستهلاك الطاقة.</p>
+        </div>
+      </div>
+      <p style="margin-top:1rem; font-size:0.9rem; color:var(--primary); font-weight:bold;">* الصفحة 5: عمل جماعي مشترك للطلاب الأربعة حول كفاءة الطاقة والربط بدرس تطور تكنولوجيا المعلومات.</p>
+    </div>
+
+    <div class="page-footer-nav">
+      <button class="btn-nav" disabled>السابق</button>
+      <button class="btn-nav" onclick="showPage(2)">التالي: مراحل تطور الحاسب ←</button>
+    </div>
+  </section>
+
+  <!-- ==================== الصفحة 2 ==================== -->
+  <section id="page2" class="page">
+    <span class="badge">إعداد الطالب: مينا هاني سمير</span>
+
+    <div class="card blue">
+      <h2>السؤال الفرعي: كيف تطورت مراحل الحاسب وما علاقة كثافة الترانزستورات بالطاقة؟</h2>
+      <p>مر الحاسب الآلي بخمسة أجيال رئيسية، شهد كل جيل منها قفزة في تصغير المكونات الإلكترونية وزيادة سرعة المعالجة وتحسين كفاءة استهلاك الطاقة.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="step">
+        <span class="era">الجيل الأول (1940 - 1956)</span>
+        <h2>الصمامات المفرغة (Vacuum Tubes)</h2>
+        <p>اعتمدت الحاسبات الأولى مثل ENIAC على آلاف الصمامات الزجاجية الضخمة. كانت تستهلك طاقة كهربائية هائلة تعادل استهلاك حي سكني كامل، وتولد حرارة مرتفعة تتسبب في احتراق الصمامات باستمرار.</p>
+      </div>
+
+      <div class="step">
+        <span class="era">الجيل الثاني (1956 - 1963)</span>
+        <h2>الترانزستورات المنفصلة (Transistors)</h2>
+        <p>حل الترانزستور المصنوع من أشباه الموصلات محل الصمامات المفرغة، مما أدى إلى تقليص حجم الحاسبات وزيادة سرعتها وتقليل استهلاك الكهرباء والحرارة بشكل ملحوظ.</p>
+      </div>
+
+      <div class="step">
+        <span class="era">الجيل الثالث (1964 - 1971)</span>
+        <h2>الدوائر المتكاملة (Integrated Circuits)</h2>
+        <p>تم دمج مئات الترانزستورات على شريحة سيليكون صغيرة واحدة، وهي اللحظة التي صاغ فيها غوردون مور قانونه الشهير، مما مهد لبناء حواسب أصغر وأكثر كفاءة في استهلاك الطاقة.</p>
+      </div>
+
+      <div class="step">
+        <span class="era">الجيل الرابع والخامس (1971 - حتى الآن)</span>
+        <h2>المعالجات الدقيقة والحوسبة السحابية والذكاء الاصطناعي</h2>
+        <p>تطورت دقة التصنيع من 10 ميكرومتر في السبعينيات إلى 3 و2 نانومتر حالياً، لتضم الشريحة الواحدة عشرات المليارات من الترانزستورات، مما جعل الخوادم قادرة على تشغيل نماذج الذكاء الاصطناعي الضخمة.</p>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <h2>الربط بدرس «تطور تكنولوجيا المعلومات» وكفاءة الطاقة</h2>
+      <p>يُظهر تطور الحاسب أن كل نقلة نوعية في تكنولوجيا المعلومات اعتمدت على تصغير المكونات الإلكترونية لزيادة السرعة وتقليل استهلاك الطاقة لكل عملية حسابية، إلا أن التوسع الهائل في عدد الخوادم عالمياً جعل ترشيد الطاقة تحدياً رئيسياً في العصر الحديث.</p>
+    </div>
+
+    <div class="page-footer-nav">
+      <button class="btn-nav" onclick="showPage(1)">→ السابق: الرئيسية</button>
+      <button class="btn-nav" onclick="showPage(3)">التالي: الحرارة وتيارات التسرب ←</button>
+    </div>
+  </section>
+
+  <!-- ==================== الصفحة 3 ==================== -->
+  <section id="page3" class="page">
+    <span class="badge">إعداد الطالب: جورج حنا عطا</span>
+
+    <div class="card red">
+      <h2>1. ما هي تيارات التسرب (Leakage Currents)؟</h2>
+      <p>يعمل الترانزستور كمفتاح إلكتروني يسمح بمرور التيار أو يمنعه. عندما تم تصغير حجم الترانزستورات إلى بضعة نانومترات، أصبحت الطبقة العازلة داخل الترانزستور رقيقة للغاية (بسمك بضع ذرات فقط).</p>
+      <p>بسبب ظاهرة فيزيائية تُعرف بـ <strong>النفق الكمي (Quantum Tunneling)</strong>، تتسرب الإلكترونات عبر العازل حتى عندما يكون الترانزستور في حالة إغلاق (OFF)، وهو ما يُسمى بتيار التسرب.</p>
+      <div class="highlight-box">
+        <strong>النتيجة المباشرة:</strong> تستهلك المعالجات الحديثة جزءاً كبيراً من الطاقة الكهربائية وتتحول إلى حرارة مهدرة حتى في أوقات الخمول دون تنفيذ عمليات حسابية فعلية!
+      </div>
+    </div>
+
+    <div class="card red">
+      <h2>2. تحدي الكثافة الحرارية في الخوادم</h2>
+      <ul>
+        <li><strong>تركز الطاقة (Power Density):</strong> حشر مليارات الترانزستورات في سنتيمتر مربع واحد يرفع درجة حرارة الشريحة بسرعة فائقة.</li>
+        <li><strong>الحلقة المفرغة للحرارة:</strong> كلما ارتفعت درجة حرارة المعالج، زادت حركة الإلكترونات وازداد تيار التسرب، مما يرفع الحرارة أكثر فأكثر (Thermal Runaway).</li>
+        <li><strong>تكلفة التبريد المضاعفة:</strong> في مراكز البيانات، مقابل كل 1 واط يُستهلك لتشغيل الخوادم، يُستهلك جزء إضافي كبير لتشغيل أجهزة التكييف والتبريد لمنع تلف المعالجات.</li>
+      </ul>
+    </div>
+
+    <div class="card blue">
+      <h2>3. الابتكارات الهندسية لتقليل التسرب وتحسين كفاءة الطاقة</h2>
+      <p>ضمن تطور تكنولوجيا المعلومات، ابتكر المهندسون هياكل ثلاثية الأبعاد للترانزستورات مثل <strong>FinFET</strong> و<strong>GAAFET</strong> للتحكم الأفضل في تدفق الإلكترونات ومنع تسربها، إلى جانب التحول نحو التبريد السائل المباشر (Liquid Cooling) في الخوادم عالية الكثافة.</p>
+    </div>
+
+    <div class="page-footer-nav">
+      <button class="btn-nav" onclick="showPage(2)">→ السابق: تطور الحاسب</button>
+      <button class="btn-nav" onclick="showPage(4)">التالي: مقارنة الخوادم ←</button>
+    </div>
+  </section>
+
+  <!-- ==================== الصفحة 4 ==================== -->
+  <section id="page4" class="page">
+    <span class="badge">إعداد الطالب: توماس ناصر جرجس</span>
+
+    <div class="card">
+      <h2>مقارنة فنية بين خوادم 2010 والخوادم الحديثة</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>وجه المقارنة</th>
+              <th>خوادم عام 2010</th>
+              <th>الخوادم الحديثة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>دقة تصنيع المعالج</strong></td>
+              <td>32 نانومتر إلى 45 نانومتر</td>
+              <td>3 نانومتر إلى 5 نانومتر</td>
+            </tr>
+            <tr>
+              <td><strong>عدد الأنوية (Cores)</strong></td>
+              <td>4 إلى 12 نواة لكل معالج</td>
+              <td>64 إلى 192 نواة لكل معالج</td>
+            </tr>
+            <tr>
+              <td><strong>استهلاك الطاقة الحرارية (TDP)</strong></td>
+              <td>حوالي 95 إلى 130 واط للمعالج</td>
+              <td>300 إلى 500+ واط (تصل إلى 1000 واط مع مسرعات الذكاء الاصطناعي)</td>
+            </tr>
+            <tr>
+              <td><strong>كفاءة الطاقة (الأداء لكل واط)</strong></td>
+              <td>منخفضة نسبياً؛ تستهلك طاقة عالية في وضع الخمول</td>
+              <td>أعلى بعشرات المرات بفضل الإدارة الذكية للطاقة وإغلاق الأنوية غير المستخدمة</td>
+            </tr>
+            <tr>
+              <td><strong>معامل فعالية استخدام الطاقة (PUE)</strong></td>
+              <td>حوالي 1.9 إلى 2.2 (هدر كبير في التبريد)</td>
+              <td>حوالي 1.1 إلى 1.2 في مراكز البيانات المتطورة</td>
+            </tr>
+            <tr>
+              <td><strong>نظام التبريد المستخدم</strong></td>
+              <td>تبريد هوائي تقليدي بمراوح عالية الاستهلاك</td>
+              <td>تبريد هوائي ذكي + تبريد سائل مباشر (Liquid Cooling)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>الاستنتاج الأساسي للمقارنة</h2>
+      <div class="grid">
+        <div class="metric">
+          <h3>ارتفاع الاستهلاك الإجمالي للخادم</h3>
+          <p>يستهلك الخادم الحديث طاقة كهربائية أعلى من خادم 2010 نتيجة مضاعفة عدد الأنوية وإضافة وحدات معالجة الذكاء الاصطناعي (GPUs).</p>
+        </div>
+        <div class="metric">
+          <h3>قفزة في كفاءة الطاقة لكل مهمة</h3>
+          <p>خادم حديث واحد يستطيع إنجاز عمل 10 إلى 15 خادماً من جيل 2010، مما يوفر مساحة ضخمة ويقلل الاستهلاك الكلي مقارنة بحجم البيانات المعالجة.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer-nav">
+      <button class="btn-nav" onclick="showPage(3)">→ السابق: الحرارة وتيارات التسرب</button>
+      <button class="btn-nav" onclick="showPage(5)">التالي: كفاءة الطاقة وتكنولوجيا المعلومات ←</button>
+    </div>
+  </section>
+
+  <!-- ==================== الصفحة 5 ==================== -->
+  <section id="page5" class="page">
+    <span class="badge green">عمل جماعي مشترك: أبانوب هاني • مينا هاني • جورج حنا • توماس ناصر</span>
+
+    <div class="card green">
+      <h2>كيف يرتبط بحثنا بدرس «تطور تكنولوجيا المعلومات»؟</h2>
+      <p>يُبيّن درس تطور تكنولوجيا المعلومات أن التقدم التقني لا يتوقف عند زيادة سرعة المعالجة وسعة التخزين فحسب، بل يمتد لإيجاد حلول ذكية للتحديات البيئية والاقتصادية الناتجة عن هذا التطور. ومع توسع الحوسبة السحابية والذكاء الاصطناعي، أصبحت <strong>الحوسبة الخضراء (Green Computing)</strong> المرحلة الأحدث في تطور تكنولوجيا المعلومات.</p>
+    </div>
+
+    <div class="card green">
+      <h2>حلول عملية لرفع كفاءة الطاقة في الخوادم الحديثة</h2>
+      <div class="grid">
+        <div class="sol-item">
+          <h3>1. المحاكاة الافتراضية (Virtualization)</h3>
+          <p>تشغيل عدة خوادم افتراضية على خادم فيزيائي واحد لتقليل عدد الأجهزة العاملة واستهلاك الكهرباء.</p>
+        </div>
+        <div class="sol-item">
+          <h3>2. إدارة الطاقة بالذكاء الاصطناعي</h3>
+          <p>استخدام خوارزميات ذكية لضبط سرعة التبريد وتوزيع الأحمال تلقائياً حسب ضغط العمل الفعلي.</p>
+        </div>
+        <div class="sol-item">
+          <h3>3. الطاقة المتجددة</h3>
+          <p>اعتماد مراكز البيانات الكبرى على الطاقة الشمسية وطاقة الرياح لتقليل الانبعاثات الكربونية.</p>
+        </div>
+        <div class="sol-item">
+          <h3>4. معماريات معالجات موفرة</h3>
+          <p>التوسع في استخدام معالجات ذات استهلاك منخفض مثل معمارية ARM في الخوادم السحابية.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card green">
+      <h2>خلاصة مساهمات أعضاء الفريق الأربعة</h2>
+      <div class="team-summary">
+        <p><strong>أبانوب هاني ناثان:</strong> أوضح أن قانون مور قاد التطور الرقمي لعقود، لكنه وصل إلى حدود فيزيائية تتطلب ابتكارات جديدة في تصميم الشرائح والبرمجيات.</p>
+        <p><strong>مينا هاني سمير:</strong> استعرض رحلة تطور الحاسب من الصمامات المفرغة إلى المعالجات النانومترية، مؤكداً أن تقليل الحجم كان دائماً مفتاح التقدم.</p>
+        <p><strong>جورج حنا عطا:</strong> بيّن أن تيارات التسرب والحرارة تمثل التحدي الأكبر أمام تصغير الترانزستورات، مما يستلزم تقنيات عزل وتبريد متطورة.</p>
+        <p><strong>توماس ناصر جرجس:</strong> أثبت من خلال المقارنة أن الخوادم الحديثة تتفوق بوضوح في كفاءة الأداء لكل واط مقارنة بخوادم 2010 رغم ارتفاع قدرتها الإجمالية.</p>
+      </div>
+    </div>
+
+    <div class="page-footer-nav">
+      <button class="btn-nav" onclick="showPage(4)">→ السابق: مقارنة الخوادم</button>
+      <button class="btn-nav" onclick="showPage(1)">العودة للرئيسية ↺</button>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  مشروع البرمجة والذكاء الاصطناعي — فريق العمل: أبانوب هاني ناثان، مينا هاني سمير، جورج حنا عطا، توماس ناصر جرجس
+</footer>
+
+<script>
+  function showPage(pageNum) {
+    // إخفاء جميع الصفحات
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    // إظهار الصفحة المطلوبة
+    document.getElementById('page' + pageNum).classList.add('active');
+    
+    // تحديث الأزرار النشطة في شريط التنقل
+    const buttons = document.querySelectorAll('#mainNav button');
+    buttons.forEach((btn, idx) => {
+      if (idx + 1 === pageNum) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+
+    // التمرير للأعلى بسلاسة عند التنقل
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // محاكي قانون مور
+  const slider = document.getElementById('yearRange');
+  const yearVal = document.getElementById('yearVal');
+  const output = document.getElementById('transistorOutput');
+
+  function updateSim() {
+    const year = parseInt(slider.value);
+    yearVal.textContent = year;
+    const steps = (year - 1970) / 2;
+    const count = Math.round(2300 * Math.pow(1.9, steps));
+    output.textContent = `التقدير التقريبي للترانزستورات في الشريحة: ${count.toLocaleString('en-US')} ترانزستور`;
+  }
+  slider.addEventListener('input', updateSim);
+  updateSim();
+</script>
+
+</body>
+</html>
