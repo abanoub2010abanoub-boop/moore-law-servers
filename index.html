@@ -1,33 +1,43 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ARSM | متجر إلكتروني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Cairo', sans-serif; }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
   <!-- الشريط العلوي -->
-  <header class="border-b border-amber-500/30 bg-slate-900/90 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <button id="brandBtn" class="text-2xl font-extrabold tracking-wider text-amber-400 select-none">
+  <header class="border-b border-amber-500/30 bg-slate-900/95 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="brandBtn" type="button" class="text-2xl font-extrabold tracking-wider text-amber-400 select-none">
         ARSM
       </button>
-      <div class="flex items-center gap-3 text-sm">
+      <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
         <span id="syncStatus" class="px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
           جاري الاتصال...
         </span>
-        <button id="openCartBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold">
+        <button id="openCartBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition">
           السلة (<span id="cartCount">0</span>)
         </button>
       </div>
     </div>
   </header>
 
-  <!-- عرض المنتجات -->
-  <main class="max-w-6xl mx-auto px-4 py-8 space-y-10">
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-8 space-y-10 flex-1">
     <section>
-      <h1 class="text-2xl font-bold text-amber-300 mb-4">المنتجات المتاحة</h1>
+      <div class="flex items-center justify-between mb-4">
+        <h1 class="text-2xl font-extrabold text-amber-300">المنتجات المتاحة</h1>
+        <span id="productsCount" class="text-xs text-slate-400">0 منتج</span>
+      </div>
       <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
@@ -35,33 +45,69 @@
     <section id="adminPanel" class="hidden border border-cyan-400/40 bg-slate-900 rounded-2xl p-5 space-y-6">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-cyan-300">لوحة تحكم ARSM</h2>
-        <button id="closeAdminBtn" class="text-sm px-3 py-1 rounded bg-slate-800 text-slate-300">إغلاق</button>
+        <button id="closeAdminBtn" type="button" class="text-sm px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">
+          إغلاق
+        </button>
       </div>
 
-      <form id="addProductForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <input id="prodName" type="text" required placeholder="اسم المنتج" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2" />
-        <input id="prodPrice" type="number" required placeholder="السعر" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2" />
-        <button type="submit" class="bg-cyan-400 text-slate-950 font-bold rounded-lg px-4 py-2">إضافة منتج</button>
+      <form id="addProductForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <input id="prodName" type="text" required placeholder="اسم المنتج"
+               class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:border-cyan-400 outline-none" />
+        <input id="prodPrice" type="number" min="1" step="any" required placeholder="السعر (ج.م)"
+               class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:border-cyan-400 outline-none" />
+        <input id="prodImage" type="url" placeholder="رابط صورة (اختياري)"
+               class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:border-cyan-400 outline-none" />
+        <button type="submit" class="bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold rounded-lg px-4 py-2 text-sm transition">
+          إضافة منتج
+        </button>
       </form>
 
       <div>
-        <h3 class="font-bold text-amber-300 mb-2">الطلبات الواردة</h3>
+        <h3 class="font-bold text-amber-300 mb-3">الطلبات الواردة</h3>
         <div id="ordersList" class="space-y-2 text-sm"></div>
       </div>
     </section>
   </main>
 
+  <!-- نافذة السلة وإتمام الطلب -->
+  <div id="cartModal" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-amber-500/40 rounded-2xl p-5 w-full max-w-md space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg text-amber-300">سلة المشتريات</h3>
+        <button id="closeCartBtn" type="button" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      <div id="cartItems" class="space-y-2 max-h-56 overflow-y-auto text-sm"></div>
+      <div class="flex items-center justify-between border-t border-slate-800 pt-3 font-bold">
+        <span>الإجمالي:</span>
+        <span id="cartTotal" class="text-amber-400">0 ج.م</span>
+      </div>
+      <form id="checkoutForm" class="space-y-2.5">
+        <input id="customerName" type="text" required placeholder="اسم العميل"
+               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-amber-400" />
+        <input id="customerPhone" type="tel" required placeholder="رقم الهاتف"
+               class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-amber-400" />
+        <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-lg transition">
+          تأكيد وإرسال الطلب
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- نافذة كلمة مرور الأدمن -->
   <div id="adminModal" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center p-4 z-50">
     <div class="bg-slate-900 border border-amber-500/40 rounded-2xl p-5 w-full max-w-sm space-y-3">
       <h3 class="font-bold text-amber-300">دخول الإدارة</h3>
-      <input id="adminPassInput" type="password" placeholder="أدخل كلمة المرور" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2" />
+      <input id="adminPassInput" type="password" placeholder="أدخل كلمة المرور"
+             class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-cyan-400" />
       <div class="flex justify-end gap-2">
-        <button id="cancelPassBtn" class="px-3 py-1.5 rounded bg-slate-800">إلغاء</button>
-        <button id="confirmPassBtn" class="px-3 py-1.5 rounded bg-amber-500 text-slate-950 font-bold">دخول</button>
+        <button id="cancelPassBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 text-sm">إلغاء</button>
+        <button id="confirmPassBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold text-sm">دخول</button>
       </div>
     </div>
   </div>
+
+  <!-- إشعار سريع -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 border border-cyan-400/50 text-cyan-200 px-4 py-2 rounded-xl text-sm shadow-lg z-50"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -86,105 +132,225 @@
     const ordersCol = collection(db, "orders");
 
     let products = [];
-    let cart = [];
+    let cart = JSON.parse(localStorage.getItem("arsm_cart") || "[]");
+    let isAdmin = false;
 
     const syncStatus = document.getElementById("syncStatus");
     const productsGrid = document.getElementById("productsGrid");
+    const productsCount = document.getElementById("productsCount");
     const ordersList = document.getElementById("ordersList");
     const cartCount = document.getElementById("cartCount");
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+    const adminPanel = document.getElementById("adminPanel");
+    const adminModal = document.getElementById("adminModal");
+    const cartModal = document.getElementById("cartModal");
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.add("hidden"), 2800);
+    }
+
+    function saveCart() {
+      localStorage.setItem("arsm_cart", JSON.stringify(cart));
+      cartCount.textContent = cart.length;
+      renderCart();
+    }
 
     // مزامنة المنتجات لحظياً
     onSnapshot(productsCol, (snap) => {
       syncStatus.textContent = "متصل بالسحابة";
+      syncStatus.className = "px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30";
       products = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      productsCount.textContent = `${products.length} منتج`;
       renderProducts();
-    }, () => {
-      syncStatus.textContent = "خطأ في المزامنة";
+    }, (err) => {
+      console.error(err);
+      syncStatus.textContent = "تحقق من Firestore";
+      syncStatus.className = "px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-400/30";
     });
 
     // مزامنة الطلبات لحظياً
     onSnapshot(query(ordersCol, orderBy("createdAt", "desc")), (snap) => {
       const orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
       renderOrders(orders);
+    }, (err) => {
+      console.error(err);
     });
 
     function renderProducts() {
       productsGrid.innerHTML = products.length
         ? products.map((p) => `
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-3">
+            <article class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between">
               <div>
-                <div class="font-bold text-lg text-white">${escapeHtml(p.name || "")}</div>
-                <div class="text-amber-400 font-semibold">${Number(p.price || 0)} ج.م</div>
+                ${p.image ? `<img src="${escapeAttr(p.image)}" alt="${escapeAttr(p.name || "")}" class="w-full h-44 object-cover bg-slate-950" loading="lazy" />` : ""}
+                <div class="p-4">
+                  <h2 class="font-bold text-lg text-white">${escapeHtml(p.name || "")}</h2>
+                  <p class="text-amber-400 font-extrabold mt-1">${Number(p.price || 0)} ج.م</p>
+                </div>
               </div>
-              <div class="flex gap-2">
-                <button onclick="window.addToCart('${p.id}')" class="flex-1 bg-amber-500 text-slate-950 font-bold py-1.5 rounded-lg">أضف للسلة</button>
-                <button onclick="window.deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-950 text-rose-300 text-sm">حذف</button>
+              <div class="px-4 pb-4 flex gap-2">
+                <button type="button" onclick="window.addToCart('${p.id}')"
+                        class="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2 rounded-xl text-sm transition">
+                  أضف للسلة
+                </button>
+                ${isAdmin ? `
+                  <button type="button" onclick="window.deleteProduct('${p.id}')"
+                          class="px-3 py-2 rounded-xl bg-rose-950 hover:bg-rose-900 text-rose-300 text-sm">
+                    حذف
+                  </button>` : ""}
               </div>
-            </div>
+            </article>
           `).join("")
-        : `<p class="text-slate-400">لا توجد منتجات بعد. افتح لوحة الأدمن لإضافة أول منتج.</p>`;
+        : `<p class="text-slate-400 col-span-full">لا توجد منتجات حالياً. افتح لوحة الأدمن لإضافة أول منتج.</p>`;
+    }
+
+    function renderCart() {
+      if (!cart.length) {
+        cartItems.innerHTML = `<p class="text-slate-400">السلة فارغة.</p>`;
+        cartTotal.textContent = "0 ج.م";
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + Number(item.price || 0), 0);
+      cartItems.innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-lg px-3 py-2">
+          <div>
+            <div class="font-semibold text-white">${escapeHtml(item.name)}</div>
+            <div class="text-xs text-amber-400">${Number(item.price)} ج.م</div>
+          </div>
+          <button type="button" onclick="window.removeFromCart(${idx})" class="text-rose-400 text-xs">إزالة</button>
+        </div>
+      `).join("");
+      cartTotal.textContent = `${total} ج.م`;
     }
 
     function renderOrders(orders) {
       ordersList.innerHTML = orders.length
         ? orders.map((o) => `
-            <div class="bg-slate-950 border border-slate-800 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="font-bold text-white">طلب #${o.id.slice(0, 6)}</span>
-                <span class="text-slate-400"> — ${o.items?.length || 0} عناصر — الحالة: ${o.status || "جديد"}</span>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-bold text-white">طلب #${o.id.slice(0, 6)} — ${escapeHtml(o.customerName || "عميل")}</div>
+                <div class="text-xs text-slate-400">
+                  هاتف: ${escapeHtml(o.customerPhone || "-")} | الإجمالي: ${Number(o.total || 0)} ج.م | الحالة: ${escapeHtml(o.status || "جديد")}
+                </div>
               </div>
-              <button onclick="window.markOrderDone('${o.id}')" class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs">تم التنفيذ</button>
+              <div class="flex gap-2">
+                <button type="button" onclick="window.markOrderDone('${o.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs">
+                  تم التنفيذ
+                </button>
+                <button type="button" onclick="window.deleteOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 text-xs">
+                  حذف
+                </button>
+              </div>
             </div>
           `).join("")
-        : `<p class="text-slate-500">لا توجد طلبات حالياً.</p>`;
+        : `<p class="text-slate-500">لا توجد طلبات بعد.</p>`;
     }
 
     window.addToCart = (id) => {
       const item = products.find((p) => p.id === id);
       if (!item) return;
-      cart.push(item);
-      cartCount.textContent = cart.length;
+      cart.push({ id: item.id, name: item.name, price: Number(item.price || 0) });
+      saveCart();
+      showToast("تمت إضافة المنتج للسلة");
+    };
+
+    window.removeFromCart = (idx) => {
+      cart.splice(idx, 1);
+      saveCart();
     };
 
     window.deleteProduct = async (id) => {
-      await deleteDoc(doc(db, "products", id));
+      if (!isAdmin) return;
+      try {
+        await deleteDoc(doc(db, "products", id));
+        showToast("تم حذف المنتج");
+      } catch (e) {
+        showToast("تعذر حذف المنتج");
+      }
     };
 
     window.markOrderDone = async (id) => {
-      await updateDoc(doc(db, "orders", id), { status: "تم التنفيذ" });
+      if (!isAdmin) return;
+      try {
+        await updateDoc(doc(db, "orders", id), { status: "تم التنفيذ" });
+        showToast("تم تحديث حالة الطلب");
+      } catch (e) {
+        showToast("تعذر تحديث الطلب");
+      }
     };
 
-    document.getElementById("openCartBtn").addEventListener("click", async () => {
-      if (!cart.length) return alert("السلة فارغة");
-      await addDoc(ordersCol, {
-        items: cart.map((c) => ({ id: c.id, name: c.name, price: c.price })),
-        status: "جديد",
-        createdAt: Date.now()
-      });
-      cart = [];
-      cartCount.textContent = "0";
-      alert("تم إرسال الطلب ومزامنته");
+    window.deleteOrder = async (id) => {
+      if (!isAdmin) return;
+      try {
+        await deleteDoc(doc(db, "orders", id));
+        showToast("تم حذف الطلب");
+      } catch (e) {
+        showToast("تعذر حذف الطلب");
+      }
+    };
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCart();
+      cartModal.classList.remove("hidden");
+    });
+    document.getElementById("closeCartBtn").addEventListener("click", () => cartModal.classList.add("hidden"));
+
+    document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!cart.length) return showToast("السلة فارغة");
+      const customerName = document.getElementById("customerName").value.trim();
+      const customerPhone = document.getElementById("customerPhone").value.trim();
+      const total = cart.reduce((sum, item) => sum + Number(item.price || 0), 0);
+
+      try {
+        await addDoc(ordersCol, {
+          customerName,
+          customerPhone,
+          items: cart,
+          total,
+          status: "جديد",
+          createdAt: Date.now()
+        });
+        cart = [];
+        saveCart();
+        e.target.reset();
+        cartModal.classList.add("hidden");
+        showToast("تم إرسال الطلب بنجاح");
+      } catch (err) {
+        console.error(err);
+        showToast("حدث خطأ أثناء إرسال الطلب");
+      }
     });
 
     document.getElementById("addProductForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!isAdmin) return;
       const name = document.getElementById("prodName").value.trim();
       const price = Number(document.getElementById("prodPrice").value);
+      const image = document.getElementById("prodImage").value.trim();
       if (!name || !price) return;
-      await addDoc(productsCol, { name, price, createdAt: Date.now() });
-      e.target.reset();
+
+      try {
+        await addDoc(productsCol, { name, price, image, createdAt: Date.now() });
+        e.target.reset();
+        showToast("تمت إضافة المنتج ومزامنته");
+      } catch (err) {
+        console.error(err);
+        showToast("فشل إضافة المنتج");
+      }
     });
 
     // 30 ضغطة على ARSM لفتح نافذة الأدمن
     let clicks = 0;
     let clickTimer;
-    const adminModal = document.getElementById("adminModal");
-    const adminPanel = document.getElementById("adminPanel");
-
     document.getElementById("brandBtn").addEventListener("click", () => {
       clicks++;
       clearTimeout(clickTimer);
-      clickTimer = setTimeout(() => { clicks = 0; }, 4000);
+      clickTimer = setTimeout(() => { clicks = 0; }, 4500);
       if (clicks >= 30) {
         clicks = 0;
         adminModal.classList.remove("hidden");
@@ -192,21 +358,36 @@
     });
 
     document.getElementById("cancelPassBtn").addEventListener("click", () => adminModal.classList.add("hidden"));
-    document.getElementById("closeAdminBtn").addEventListener("click", () => adminPanel.classList.add("hidden"));
+    document.getElementById("closeAdminBtn").addEventListener("click", () => {
+      isAdmin = false;
+      adminPanel.classList.add("hidden");
+      renderProducts();
+    });
+
     document.getElementById("confirmPassBtn").addEventListener("click", () => {
       const val = document.getElementById("adminPassInput").value;
       if (val === "225588") {
+        isAdmin = true;
         adminModal.classList.add("hidden");
         adminPanel.classList.remove("hidden");
         document.getElementById("adminPassInput").value = "";
+        renderProducts();
+        showToast("تم فتح لوحة التحكم");
       } else {
-        alert("كلمة المرور غير صحيحة");
+        showToast("كلمة المرور غير صحيحة");
       }
     });
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
     }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/`/g, "&#96;");
+    }
+
+    saveCart();
   </script>
 </body>
 </html>
