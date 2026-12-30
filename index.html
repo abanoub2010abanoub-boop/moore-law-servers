@@ -181,7 +181,7 @@
 
     <!-- شبكة المنتجات -->
     <section id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-      <!-- تملأ تلقائياً من IndexedDB -->
+      <!-- تملأ تلقائياً من Firestore -->
     </section>
 
     <!-- رسالة عند عدم وجود منتجات -->
@@ -213,7 +213,7 @@
       <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <div class="aspect-square rounded-2xl overflow-hidden bg-slate-100 dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-600 mb-3 relative">
-            <img id="detail-main-img" src="" alt="" class="w-full h-full object-cover" />
+            <img id="detail-main-img" src="" alt="" class="w-full h-full object-cover cursor-zoom-in" onclick="openLightbox(this.src)" />
           </div>
           <div id="detail-thumbs" class="flex gap-2 overflow-x-auto pb-1"></div>
         </div>
@@ -344,7 +344,7 @@
           <span class="w-9 h-9 rounded-xl gold-gradient text-obsidian-900 font-black flex items-center justify-center shadow">A</span>
           <div>
             <h2 class="font-black text-base sm:text-lg leading-tight">لوحة تحكم ARSM</h2>
-            <p class="text-[11px] text-turq-600 dark:text-turq-400 font-semibold">إدارة المنتجات • الطلبات • العملاء</p>
+            <p class="text-[11px] text-turq-600 dark:text-turq-400 font-semibold">إدارة المنتجات • الطلبات • العملاء (سحابي)</p>
           </div>
         </div>
         <button id="close-admin-panel-btn" class="px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs sm:text-sm font-bold shadow transition">
@@ -487,20 +487,42 @@
     <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain" />
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
     /********************************************************************
      * ARSM Storefront + Hidden Admin Panel
-     * Storage: IndexedDB (يتحمل آلاف المنتجات والطلبات والصور بدون مشاكل)
+     * Storage: Firebase Firestore (arsm-d5ae3) — مزامنة لحظية على كل الأجهزة
      * Secret Trigger: الضغط 30 مرة على كلمة ARSM أعلى اليمين
      * Admin Password: 225588 (يطلبها في كل مرة تفتح فيها لوحة التحكم)
      ********************************************************************/
 
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAWlQ_9poHEWdNNi4v79Tr8wAdCpNRhLqI",
+      authDomain: "arsm-d5ae3.firebaseapp.com",
+      projectId: "arsm-d5ae3",
+      storageBucket: "arsm-d5ae3.firebasestorage.app",
+      messagingSenderId: "138333185724",
+      appId: "1:138333185724:web:a92904a0adfbb68ad452b9",
+      measurementId: "G-3W8T8PW2T2"
+    };
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getFirestore(app);
+
     const ADMIN_PASSWORD = "225588";
     const SECRET_REQUIRED_CLICKS = 30;
-    const DB_NAME = "ARSM_STORE_DB";
-    const DB_VERSION = 1;
 
-    let db = null;
     let allProducts = [];
     let allOrders = [];
     let allCustomersLogins = [];
@@ -511,7 +533,7 @@
     let pendingUploadImages = [];
     let currentDetailProduct = null;
 
-    // إعدادات الترقيم (Pagination) لأداء ممتاز مع 1000+ منتج و1000+ أوردر
+    // إعدادات الترقيم (Pagination)
     const STORE_PAGE_SIZE = 12;
     const ADMIN_ORDERS_PAGE_SIZE = 20;
     const ADMIN_PRODUCTS_PAGE_SIZE = 18;
@@ -540,62 +562,52 @@
       }, 3200);
     }
 
-    // ================== IndexedDB Helpers ==================
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, DB_VERSION);
-        req.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains("products")) {
-            database.createObjectStore("products", { keyPath: "id" });
-          }
-          if (!database.objectStoreNames.contains("orders")) {
-            database.createObjectStore("orders", { keyPath: "id" });
-          }
-          if (!database.objectStoreNames.contains("customers")) {
-            database.createObjectStore("customers", { keyPath: "phone" });
-          }
-        };
-        req.onsuccess = (e) => {
-          db = e.target.result;
-          resolve(db);
-        };
-        req.onerror = (e) => reject(e.target.error);
-      });
-    }
-
-    function dbGetAll(storeName) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, "readonly");
-        const store = tx.objectStore(storeName);
-        const req = store.getAll();
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
+    // ================== Firestore Helpers ==================
     function dbPut(storeName, value) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, "readwrite");
-        const store = tx.objectStore(storeName);
-        const req = store.put(value);
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
+      const key = storeName === "customers" ? value.phone : value.id;
+      return setDoc(doc(db, storeName, String(key)), value, { merge: true });
     }
 
     function dbDelete(storeName, key) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, "readwrite");
-        const store = tx.objectStore(storeName);
-        const req = store.delete(key);
-        req.onsuccess = () => resolve(true);
-        req.onerror = () => reject(req.error);
+      return deleteDoc(doc(db, storeName, String(key)));
+    }
+
+    function subscribeFirestore() {
+      onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc")), (snap) => {
+        allProducts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        updateAdminKPIs();
+        renderStorefront();
+        if (!document.getElementById("admin-tab-products").classList.contains("hidden")) {
+          renderAdminProducts();
+        }
+      }, (err) => {
+        console.error("Products Sync Error:", err);
+        showToast("تعذر مزامنة المنتجات من السحابة", "error");
+      });
+
+      onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
+        allOrders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        updateAdminKPIs();
+        if (!document.getElementById("admin-tab-orders").classList.contains("hidden")) {
+          renderAdminOrders();
+        }
+      }, (err) => {
+        console.error("Orders Sync Error:", err);
+      });
+
+      onSnapshot(collection(db, "customers"), (snap) => {
+        allCustomersLogins = snap.docs.map((d) => ({ phone: d.id, ...d.data() }));
+        updateAdminKPIs();
+        if (!document.getElementById("admin-tab-customers").classList.contains("hidden")) {
+          renderAdminCustomers();
+        }
+      }, (err) => {
+        console.error("Customers Sync Error:", err);
       });
     }
 
-    // ================== ضغط الصور قبل الحفظ لتخزين آلاف الصور ==================
-    function compressImageFile(file, maxWidth = 900, quality = 0.72) {
+    // ================== ضغط الصور قبل الحفظ ==================
+    function compressImageFile(file, maxWidth = 800, quality = 0.68) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -639,52 +651,6 @@
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
-    // منتجات تجريبية أولية عند فتح المتجر لأول مرة
-    async function seedStarterProductsIfNeeded() {
-      const existing = await dbGetAll("products");
-      if (existing.length > 0) return;
-
-      const starters = [
-        {
-          id: "prod_" + Date.now() + "_1",
-          name: "ساعة ARSM الكلاسيكية الذهبية",
-          price: 1250,
-          category: "ساعات",
-          description: "ساعة يد فاخرة مقاومة للماء بتصميم أنيق يناسب جميع المناسبات، مع ضمان لمدة عام كامل.",
-          images: [
-            createPlaceholderSVG("ساعة كلاسيكية ذهبية", "#111114", "#232016", "#D4AF37"),
-            createPlaceholderSVG("تصميم فاخر مقاوم للماء", "#0F2027", "#203A43", "#2DD4BF")
-          ],
-          createdAt: Date.now() - 3000
-        },
-        {
-          id: "prod_" + Date.now() + "_2",
-          name: "نظارة شمسية بولارايزد",
-          price: 680,
-          category: "إكسسوارات",
-          description: "حماية كاملة من أشعة الشمس الضارة مع إطار خفيف ومريح للاستخدام اليومي.",
-          images: [
-            createPlaceholderSVG("نظارة شمسية فاخرة", "#0D1B2A", "#1B263B", "#2DD4BF")
-          ],
-          createdAt: Date.now() - 2000
-        },
-        {
-          id: "prod_" + Date.now() + "_3",
-          name: "عطر ARSM العود الملكي",
-          price: 950,
-          category: "عطور",
-          description: "ثبات يدوم طويلاً بتركيبة شرقية فاخرة تمزج بين العود والعنبر والفانيليا.",
-          images: [
-            createPlaceholderSVG("عطر العود الملكي", "#1B1510", "#2D2218", "#F5D061")
-          ],
-          createdAt: Date.now() - 1000
-        }
-      ];
-      for (const p of starters) {
-        await dbPut("products", p);
-      }
-    }
-
     // ================== الوضع الفاتح والداكن ==================
     function initTheme() {
       const savedTheme = localStorage.getItem("arsm_theme") || "dark";
@@ -720,7 +686,7 @@
       clearTimeout(secretClickTimer);
       secretClickTimer = setTimeout(() => {
         secretClickCount = 0;
-      }, 10000); // مهلة مريحة 10 ثواني بين الضغطات
+      }, 10000);
 
       if (secretClickCount >= SECRET_REQUIRED_CLICKS) {
         secretClickCount = 0;
@@ -759,26 +725,17 @@
     });
 
     async function openAdminPanel() {
-      await refreshAllData();
+      updateAdminKPIs();
       document.getElementById("admin-panel-view").classList.remove("hidden");
       document.body.style.overflow = "hidden";
       switchAdminTab("orders");
     }
 
     document.getElementById("close-admin-panel-btn").addEventListener("click", () => {
-      // عند إغلاق لوحة التحكم تقفل تماماً وتطلب الباسورد في المرة القادمة
       document.getElementById("admin-panel-view").classList.add("hidden");
       document.body.style.overflow = "";
       renderStorefront();
     });
-
-    // ================== تحميل وتحديث البيانات ==================
-    async function refreshAllData() {
-      allProducts = (await dbGetAll("products")).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      allOrders = (await dbGetAll("orders")).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      allCustomersLogins = await dbGetAll("customers");
-      updateAdminKPIs();
-    }
 
     function formatMoney(n) {
       return Number(n || 0).toLocaleString("en-US") + " ج.م";
@@ -810,18 +767,18 @@
 
     function renderStorefront() {
       renderStoreCategories();
-      const query = document.getElementById("store-search-input").value.trim().toLowerCase();
+      const queryText = document.getElementById("store-search-input").value.trim().toLowerCase();
       let filtered = allProducts;
 
       if (storeSelectedCategory !== "الكل") {
         filtered = filtered.filter((p) => (p.category || "عام").trim() === storeSelectedCategory);
       }
-      if (query) {
+      if (queryText) {
         filtered = filtered.filter(
           (p) =>
-            (p.name || "").toLowerCase().includes(query) ||
-            (p.description || "").toLowerCase().includes(query) ||
-            (p.category || "").toLowerCase().includes(query)
+            (p.name || "").toLowerCase().includes(queryText) ||
+            (p.description || "").toLowerCase().includes(queryText) ||
+            (p.category || "").toLowerCase().includes(queryText)
         );
       }
 
@@ -1135,7 +1092,6 @@
             name: p.name,
             price: Number(p.price),
             qty: c.qty,
-            // حفظ صورة المنتج داخل الأوردر نفسه لتظهر دائماً في لوحة التحكم
             image: p.images && p.images[0] ? p.images[0] : createPlaceholderSVG(p.name)
           };
         })
@@ -1154,7 +1110,7 @@
         notes,
         items: validItems,
         total,
-        status: "pending", // pending | delivered
+        status: "pending",
         createdAt: Date.now()
       };
 
@@ -1274,20 +1230,20 @@
 
     // ================== إدارة الطلبات (Admin Orders) ==================
     function renderAdminOrders() {
-      const query = document.getElementById("admin-orders-search").value.trim().toLowerCase();
+      const queryText = document.getElementById("admin-orders-search").value.trim().toLowerCase();
       const filter = document.getElementById("admin-orders-filter").value;
 
       let filtered = allOrders;
       if (filter !== "all") {
         filtered = filtered.filter((o) => (filter === "delivered" ? o.status === "delivered" : o.status !== "delivered"));
       }
-      if (query) {
+      if (queryText) {
         filtered = filtered.filter(
           (o) =>
-            (o.customerName || "").toLowerCase().includes(query) ||
-            (o.customerPhone || "").toLowerCase().includes(query) ||
-            (o.id || "").toLowerCase().includes(query) ||
-            (o.customerAddress || "").toLowerCase().includes(query)
+            (o.customerName || "").toLowerCase().includes(queryText) ||
+            (o.customerPhone || "").toLowerCase().includes(queryText) ||
+            (o.id || "").toLowerCase().includes(queryText) ||
+            (o.customerAddress || "").toLowerCase().includes(queryText)
         );
       }
 
@@ -1335,7 +1291,6 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-              <!-- بيانات العميل -->
               <div class="lg:col-span-5 space-y-1.5 text-sm">
                 <p><span class="text-slate-500 font-semibold">الاسم:</span> <span class="font-bold">${o.customerName}</span></p>
                 <p><span class="text-slate-500 font-semibold">التليفون:</span> <a href="tel:${o.customerPhone}" class="font-bold text-turq-600 dark:text-turq-400 dir-ltr">${o.customerPhone}</a></p>
@@ -1344,14 +1299,12 @@
                 <p class="pt-1"><span class="text-slate-500 font-semibold">الإجمالي:</span> <span class="text-lg font-black gold-text">${formatMoney(o.total)}</span></p>
               </div>
 
-              <!-- صور ومنتجات الأوردر -->
               <div class="lg:col-span-7 space-y-2">
                 <p class="text-xs font-bold text-slate-500">المنتجات المطلوبة (اضغط على الصورة للتكبير):</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${itemsHtml}</div>
               </div>
             </div>
 
-            <!-- أزرار التحكم بالأوردر -->
             <div class="flex flex-wrap items-center justify-end gap-2 mt-4 pt-3 border-t border-slate-200 dark:border-obsidian-600">
               ${
                 !isDelivered
@@ -1379,20 +1332,12 @@
     });
 
     window.deliverOrder = async function (orderId) {
-      const order = allOrders.find((o) => o.id === orderId);
-      if (!order) return;
-      order.status = "delivered";
-      order.deliveredAt = Date.now();
-      await dbPut("orders", order);
-      await refreshAllData();
-      renderAdminOrders();
+      await dbPut("orders", { id: orderId, status: "delivered", deliveredAt: Date.now() });
       showToast("تم تسليم الأوردر بنجاح وأصبح متاحاً للحذف");
     };
 
     window.deleteDeliveredOrder = async function (orderId) {
       await dbDelete("orders", orderId);
-      await refreshAllData();
-      renderAdminOrders();
       showToast("تم حذف الأوردر بنجاح", "info");
     };
 
@@ -1403,7 +1348,7 @@
       showToast(`جاري ضغط وتجهيز ${files.length} صورة...`, "info");
       for (const f of files) {
         try {
-          const dataUrl = await compressImageFile(f, 900, 0.72);
+          const dataUrl = await compressImageFile(f, 800, 0.68);
           pendingUploadImages.push(dataUrl);
         } catch (err) {
           console.error(err);
@@ -1453,9 +1398,7 @@
 
       await dbPut("products", product);
       resetProductForm();
-      await refreshAllData();
-      renderAdminProducts();
-      showToast(editId ? "تم تحديث المنتج بنجاح" : "تمت إضافة المنتج إلى المتجر بنجاح");
+      showToast(editId ? "تم تحديث المنتج ومزامنته" : "تمت إضافة المنتج ومزامنته على كل الأجهزة");
     });
 
     function resetProductForm() {
@@ -1543,8 +1486,6 @@
 
     window.deleteProduct = async function (id) {
       await dbDelete("products", id);
-      await refreshAllData();
-      renderAdminProducts();
       showToast("تم حذف المنتج", "info");
     };
 
@@ -1652,20 +1593,12 @@
     });
 
     // ================== تشغيل التطبيق ==================
-    window.addEventListener("load", async () => {
+    window.addEventListener("load", () => {
       document.getElementById("year-now").textContent = new Date().getFullYear();
       initTheme();
       loadCart();
       loadCustomerSession();
-      try {
-        await openDB();
-        await seedStarterProductsIfNeeded();
-        await refreshAllData();
-        renderStorefront();
-      } catch (err) {
-        console.error("Database Error:", err);
-        showToast("حدث خطأ أثناء تهيئة قاعدة البيانات المحلية", "error");
-      }
+      subscribeFirestore();
     });
   </script>
 </body>
